@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+    <title>On the Ropes: Bridge Demo</title>
+    <script>
+      // The stylesheet and scripts are loaded with a fresh stamp on every page load,
+      // so a browser never pairs a new script with a stylesheet it cached earlier.
+      // A plain refresh is then always enough to pick up a change.
+      var OTR_STAMP = Date.now();
+      document.write('<link rel="stylesheet" href="css/app.css?v=' + OTR_STAMP + '" />');
+    </script>
+  </head>
+  <body>
+    <!-- A fixed 1920x1080 stage, scaled to fit whatever screen it is shown on. -->
+    <div id="stage">
+      <div id="screen"></div>
+      <div id="modal"></div>
+      <div id="toasts"></div>
+    </div>
+
+    <script>
+      // In this order: each file builds on the ones before it.
+      ['cards', 'rules', 'core', 'views', 'modals', 'juice', 'drag', 'actions'].forEach(function (name) {
+        document.write('<script src="js/' + name + '.js?v=' + OTR_STAMP + '"><\/script>');
+      });
+    </script>
+  </body>
+</html>
