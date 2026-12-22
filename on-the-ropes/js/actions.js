@@ -1178,6 +1178,8 @@ function boot() {
 
   window.addEventListener('resize', fitStage);
   fitStage();
+  // A font that arrives after the first draw changes how much room text takes.
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitSetup);
   guardKiosk();
   bootDrag();
 

@@ -299,8 +299,9 @@ h2,
 
 .setup-sheet {
   display: flex;
-  flex-wrap: wrap;
-  gap: 14px 48px;
+  flex-direction: column;
+  gap: 14px;
+  transform-origin: top center;
   width: 1600px;
   margin-top: 14px;
   padding: 30px 44px 28px;
@@ -315,12 +316,20 @@ h2,
   margin-bottom: 16px;
 }
 
+/* The two columns always sit side by side, whatever the width of their text. */
+.setup-cols {
+  display: flex;
+  gap: 48px;
+}
+
 .setup-players {
-  flex: 1.05;
+  flex: 0 0 1000px;
+  min-width: 0;
 }
 
 .setup-options {
   flex: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
 }
@@ -332,7 +341,7 @@ h2,
 
 .p-rows {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 12px 18px;
   margin-top: 20px;
 }
@@ -437,6 +446,8 @@ h2,
 
 .opt-row.choice .opt-label small {
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .opt-warn {
@@ -471,6 +482,7 @@ h2,
 }
 
 .opt-label {
+  min-width: 0;
   font-size: 24px;
   font-weight: 600;
 }
@@ -483,7 +495,6 @@ h2,
 }
 
 .setup-foot {
-  flex: 0 0 100%;
   display: flex;
   justify-content: center;
 }

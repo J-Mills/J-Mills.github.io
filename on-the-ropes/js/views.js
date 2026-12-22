@@ -70,6 +70,7 @@ function render() {
     put('v-idle', viewIdle());
   } else if (state.screen === 'setup') {
     put('v-setup', viewSetup());
+    fitSetup();
   } else if (state.screen === 'game') {
     root.dataset.layout = state.setup.layout || RULES.defaults.layout;
     root.dataset.bridge = state.setup.bridge || RULES.defaults.bridge;
@@ -159,6 +160,17 @@ function handModeButtons(act, mode) {
   );
 }
 
+// Text runs wider or narrower from one machine's fonts to the next. If the
+// setup sheet ever comes out taller than the room under the logo, it is scaled
+// down to fit, so the Start button can never fall off the bottom of the screen.
+function fitSetup() {
+  const sheet = document.querySelector('.setup-sheet');
+  if (!sheet) return;
+  sheet.style.transform = '';
+  const room = 1080 - sheet.offsetTop - 20;
+  if (sheet.offsetHeight > room) sheet.style.transform = 'scale(' + (room / sheet.offsetHeight).toFixed(4) + ')';
+}
+
 function viewSetup() {
   const s = state.setup;
   let counts = '';
@@ -197,6 +209,7 @@ function viewSetup() {
     '<button class="tool setup-tool back" data-act="idle-show">Idle screen</button>' +
     '<img class="setup-logo" src="assets/art/logo.png" alt="On the Ropes" />' +
     '<div class="setup-sheet">' +
+    '<div class="setup-cols">' +
     '<section class="setup-players">' +
     '<h2>Players</h2>' +
     '<div class="seg-toggle count">' + counts + '</div>' +
@@ -218,6 +231,7 @@ function viewSetup() {
     stepper('ropes', s.ropes, 'Ropes per segment') +
     stepper('startCards', s.startCards, 'Starting gold cards', goldHint) +
     '</section>' +
+    '</div>' +
     // The start button sits under both columns, in the middle of the sheet.
     '<div class="setup-foot"><button class="btn start" data-act="setup-start">Start the bridge</button></div>' +
     '</div>'
