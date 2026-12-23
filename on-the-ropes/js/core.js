@@ -30,7 +30,7 @@ function cardSrc(id) {
 // Every gold card is this one stand-in on screen. Which gold it really is stays
 // the player's secret: the host hands over a physical card.
 const GOLD = 'gold';
-CARD[GOLD] = { id: GOLD, name: 'Gold', group: 'treasure', kind: 'treasure', label: 'Gold', text: 'The host hands over a gold card, to keep hidden.', hold: true, discard: false, qty: {} };
+CARD[GOLD] = { id: GOLD, name: 'Treasure', group: 'treasure', kind: 'treasure', label: 'Treasure', text: 'The host hands over a treasure card, to keep hidden.', hold: true, discard: false, qty: {} };
 
 function onScreenId(cardId) {
   return CARD[cardId].group === 'treasure' ? GOLD : cardId;
@@ -472,12 +472,12 @@ function cantPlayHeld(p, entry) {
 
 function cardLabel(entry) {
   if (entry.c) return CARD[entry.c].name;
-  return entry.k === 'gift' ? 'a hidden gift' : entry.k ? 'a hidden gold card' : 'a face-down card';
+  return entry.k === 'gift' ? 'a hidden gift' : entry.k ? 'a hidden treasure card' : 'a face-down card';
 }
 
 // What a face-down card is called on screen: `k` says where it came from.
 function hiddenName(entry) {
-  return entry.k === 'gift' ? 'Hidden gift' : entry.k ? 'Hidden gold' : 'Face-down card';
+  return entry.k === 'gift' ? 'Hidden gift' : entry.k ? 'Hidden treasure' : 'Face-down card';
 }
 
 function bridgeDeckSize() {

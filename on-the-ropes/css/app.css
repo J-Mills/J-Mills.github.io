@@ -515,8 +515,17 @@ h2,
   padding-top: 0;
 }
 
+.opt-row.choice {
+  gap: 12px;
+}
+
 .opt-row.choice > .seg-toggle {
   flex: none;
+}
+
+/* The row's name stays on one line beside its two choices. */
+.opt-row.choice .opt-label {
+  white-space: nowrap;
 }
 
 .opt-row.choice .opt-label small {
@@ -533,7 +542,7 @@ h2,
 .opt-row.choice > .seg-toggle button,
 .opt-row.tall > .seg-toggle button {
   min-width: 0;
-  padding: 0 10px;
+  padding: 0 8px;
   font-size: 19px;
   white-space: nowrap;
 }
@@ -897,6 +906,34 @@ h2,
   margin-top: 6px;
 }
 
+/* The current player's strength: the pips, then the same thing as a number. */
+.hero-str {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.hero-str .pips {
+  gap: 4px;
+  margin-top: 0;
+}
+
+/* A little narrower than usual, so ten pips and the number fit between the buttons. */
+.hero-str .pip {
+  width: 19px;
+}
+
+.hero-num {
+  min-width: 20px;
+  font-family: var(--display);
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 26px;
+  text-align: left;
+  color: var(--parchment, #f3e7c9);
+}
+
 .pip {
   width: 22px;
   height: 26px;
@@ -985,18 +1022,24 @@ h2,
   gap: 4px;
 }
 
+/* Top to bottom: what is left this turn, NEXT PLAYER, then who that is. */
 .next-btn span {
   font-family: var(--display);
-  font-size: 22px;
-  letter-spacing: 0.12em;
+  font-size: 38px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: rgba(243, 231, 201, 0.7);
+  white-space: nowrap;
 }
 
 .next-btn b {
   max-width: 220px;
   font-family: var(--display);
-  font-size: 40px;
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: rgba(243, 231, 201, 0.7);
   text-transform: uppercase;
   white-space: nowrap;
   overflow: hidden;
@@ -1010,16 +1053,19 @@ h2,
   animation: pulse 1.6s infinite;
 }
 
-.next-btn.ready span {
+.next-btn.ready b {
   color: var(--ink-soft);
 }
 
-.next-btn.locked {
-  opacity: 0.5;
+/* Locked: the button fades, and the line saying why stays bright. */
+.next-btn.locked span,
+.next-btn.locked b {
+  opacity: 0.4;
 }
 
 .next-btn.locked small {
-  color: var(--parchment, #f3e7c9);
+  color: var(--gold);
+  font-weight: 600;
 }
 
 .next-btn small {

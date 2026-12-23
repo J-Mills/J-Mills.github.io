@@ -65,7 +65,7 @@ window.OTR_RULES = {
     'toucan-warning': { type: 'peek', count: 4 },
     // Actions and items
     heal: { type: 'strength', target: 1, self: 0, anyone: true, prompt: 'Who gains 1 strength?' },
-    'blood-jade-scarab': { type: 'strength', target: -1, self: 1, anyone: false, prompt: 'Whose strength is drained?' },
+    'blood-jade-scarab': { type: 'strength', target: -1, self: 1, anyone: false, prompt: 'Which adjacent player loses 1 strength?' },
     'strength-of-the-jaguars': { type: 'jaguars', dice: 3 },
     'veridian-talon': { type: 'cut' },
     run: { type: 'moves', count: 2 },

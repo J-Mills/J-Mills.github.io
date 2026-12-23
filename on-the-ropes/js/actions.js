@@ -228,7 +228,7 @@ const ACTIONS = {
     persist();
     render();
     const gold = state.setup.startCards;
-    if (!state.cfg.cubes && gold && state.cfg.hands !== 'off') toast('Hand each player <b>' + plural(gold, 'starting gold card') + '</b>, face-down');
+    if (!state.cfg.cubes && gold && state.cfg.hands !== 'off') toast('Hand each player <b>' + plural(gold, 'starting treasure card') + '</b>, face-down');
   },
 
   /* --------------------------- allegiance cubes -------------------------- */
@@ -481,7 +481,7 @@ const ACTIONS = {
       giveCard(state.turn.p, id);
       gained(state.turn.p);
       log(player.name + ' takes ' + CARD[id].name + '.');
-      announce('<b>' + esc(player.name) + '</b> takes <b>' + esc(CARD[id].name) + '</b>' + (hides(id) ? '<small>' + (id === GOLD ? 'Deal them a gold card, face-down' : 'Hand them the card: it is theirs to keep hidden') + '</small>' : ''), id);
+      announce('<b>' + esc(player.name) + '</b> takes <b>' + esc(CARD[id].name) + '</b>' + (hides(id) ? '<small>' + (id === GOLD ? 'Deal them a treasure card, face-down' : 'Hand them the card: it is theirs to keep hidden') + '</small>' : ''), id);
     });
   },
   'pool-discard'(d) {
@@ -523,7 +523,7 @@ const ACTIONS = {
   'next-turn'() {
     const t = state.turn;
     const owed = picksOwed();
-    if (owed) return toast('<b>' + esc(current().name) + '</b> still has ' + plural(owed, 'card') + ' to take from the bridge');
+    if (owed) return toast('<b>' + esc(current().name) + '</b> still has ' + plural(owed, 'Bridge card') + ' to select');
     const over = whoMustDispose();
     if (over >= 0) {
       return tweak(() => {

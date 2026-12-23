@@ -150,7 +150,7 @@ function stepper(field, value, label, hint) {
 
 function handModeButtons(act, mode) {
   const modes = [
-    ['items', 'Hidden gold'],
+    ['items', 'Hidden treasure'],
     ['all', 'All cards'],
   ];
   return (
@@ -193,7 +193,7 @@ function viewSetup() {
     : 'Off: the host picks each player&rsquo;s wall at the tally.';
   const deal = s.deal || RULES.defaults.deal;
   const handHints = {
-    items: 'Gold stays hidden',
+    items: 'Treasure stays hidden',
     all: 'Every card face-up',
   };
   const cards = s.cards || RULES.defaults.cards;
@@ -229,7 +229,7 @@ function viewSetup() {
     '<div class="opt-row choice"><div class="opt-label">Hands on screen<small>' + handHints[s.hands] + '</small></div>' + handModeButtons('setup-hands', s.hands) + '</div>' +
     stepper('strength', s.strength, 'Starting strength') +
     stepper('ropes', s.ropes, 'Ropes per segment') +
-    stepper('startCards', s.startCards, 'Starting gold cards', goldHint) +
+    stepper('startCards', s.startCards, 'Starting treasure cards', goldHint) +
     '</section>' +
     '</div>' +
     // The start button sits under both columns, in the middle of the sheet.
@@ -334,7 +334,7 @@ function viewStrip() {
     '<button class="hero-mid" data-act="open-player" data-p="' + t.p + '">' +
     '<span class="hero-label">Turn ' + t.n + (t.blind ? ' &middot; blinded' : '') + (state.cfg.cubes && player.cube ? ' &middot; ' + cubeIcon(player) + ' ' + cubeName(player.cube) : '') + '</span>' +
     '<span class="hero-who">' + MEEPLE + '<span class="hero-name">' + esc(player.name) + '</span></span>' +
-    '<span class="pips">' + pips(player) + '</span>' +
+    '<span class="hero-str"><span class="pips">' + pips(player) + '</span><b class="hero-num" aria-label="Strength ' + player.strength + '">' + player.strength + '</b></span>' +
     '<span class="hero-tags">' + statusTags(player) + '</span>' +
     '</button>' +
     '<button class="pm" data-act="str" data-p="' + t.p + '" data-d="1" aria-label="Gain 1 strength">+</button>' +
@@ -352,12 +352,12 @@ function viewNext() {
   const spare = t.picks + t.frees + t.bonus;
   const owed = picksOwed();
   const unused = owed
-    ? plural(owed, 'card') + ' still to take'
+    ? plural(owed, 'card') + ' still to select'
     : [t.picks ? plural(t.picks, 'card') : '', t.frees + t.bonus ? plural(t.frees + t.bonus, 'action') : ''].filter(Boolean).join(', ') + ' unused';
   return (
     '<button class="next-btn ' + (owed ? 'locked' : spare === 0 ? 'ready' : '') + '" data-act="next-turn">' +
-    '<span>Next player</span><b>' + esc(next.name) + '</b>' +
     (owed || spare ? '<small>' + unused + '</small>' : '') +
+    '<span>Next player</span><b>' + esc(next.name) + '</b>' +
     '</button>'
   );
 }
@@ -647,7 +647,7 @@ function viewTally() {
 
   const where = state.snapped == null ? 'The bridge act was ended by the host.' : 'The bridge snapped at segment ' + SEG[state.snapped] + '.';
   return (
-    '<header class="tally-head"><h1>The Tribute</h1><p>' + where + ' Players reveal their gold; add each card&rsquo;s worth to the god of the wall they are on.</p></header>' +
+    '<header class="tally-head"><h1>The Tribute</h1><p>' + where + ' Players reveal their treasure; add each card&rsquo;s treasure value to the god of the wall they are on.</p></header>' +
     '<div class="teams">' + team('blue') + '<div class="verdict">' + middle + '</div>' + team('red') + '</div>' +
     '<div class="t-rows slim cols-' + (state.players.length > 4 ? 4 : 2) + '">' + rows + '</div>' +
     '<footer class="tally-foot">' +

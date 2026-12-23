@@ -138,7 +138,7 @@ function viewPicker(m) {
       pickSection('Acts of God', CARDS.filter((c) => c.group === 'aog' && here(c)), true, m.all) +
       pickSection('Actions (play or discard)', CARDS.filter((c) => c.kind === 'action' && here(c)), true, m.all) +
       pickSection('Items (play, take or discard)', CARDS.filter((c) => c.kind === 'item' && here(c)), true, m.all) +
-      pickSection('Gold', [CARD[GOLD]], true, m.all);
+      pickSection('Treasure', [CARD[GOLD]], true, m.all);
   } else if (m.purpose === 'aog') {
     title = 'Trigger an Act of God';
     note = 'Does not count as a card drawn';
@@ -157,7 +157,7 @@ function viewPicker(m) {
     body =
       (kind === 'gift'
         ? pickSection('Gifts from the Gods', CARDS.filter((c) => c.group === 'gift' && inPlay(c)))
-        : pickSection('Starting gold', CARDS.filter((c) => qtyOf(c, 'S'))) + (kind === 'gold' ? pickSection('Bridge gold', CARDS.filter((c) => c.group === 'treasure' && inBridge(c))) : '')) +
+        : pickSection('Starting treasure', CARDS.filter((c) => qtyOf(c, 'S'))) + (kind === 'gold' ? pickSection('Bridge treasure', CARDS.filter((c) => c.group === 'treasure' && inBridge(c))) : '')) +
       '<div class="pick-more"><button class="btn ghost" data-act="pick-more">Another card&hellip;</button></div>';
   } else if (m.purpose === 'add' && m.multi) {
     const hand = state.players[m.p].hand;
@@ -278,7 +278,7 @@ function viewFx(m) {
     }
     case 'gift': {
       const god = RULES.gods[fx.side];
-      body = '<p class="fx-prompt">A gift token appears at <b class="' + fx.side + '">' + god.name + '</b>&rsquo;s end of the bridge. A player on that plank may trade it for a Gift from the Gods.</p>';
+      body = '<p class="fx-prompt">A gift token appears at <b class="' + fx.side + '">' + god.name + '</b>&rsquo;s end of the bridge. A player on that plank may discard it to take a Gift from the Gods.</p>';
       foot = fxButton('fx-apply', 'Place the gift token');
       break;
     }
@@ -334,7 +334,7 @@ function viewFx(m) {
               text = 'A <b>hidden gift</b>: take it from their hand.';
             } else if (!loss.unseen) {
               thumb = cardImg(GOLD, 'lost-img');
-              text = 'A <b>gold card</b>: take one at random from their hand.';
+              text = 'A <b>treasure card</b>: take one at random from their hand.';
             }
             return '<div class="lost-row" style="--pc:' + player.colour + '"><b>' + esc(player.name) + '</b>' + thumb + '<span>' + text + '</span></div>';
           })
@@ -558,7 +558,7 @@ function viewCubes() {
   return (
     '<div class="sheet cubes">' +
     '<header class="sheet-head"><h2>Allegiance cubes</h2><span>' + counts[0] + ' blue, ' + counts[1] + ' red and ' + counts[2] + ' neutral, dealt at random. Tap a player to change their cube.</span></header>' +
-    (gold ? '<p class="panel-note deal-note">Before play, hand each player <b>' + plural(gold, 'starting gold card') + '</b>, face-down.</p>' : '') +
+    (gold ? '<p class="panel-note deal-note">Before play, hand each player <b>' + plural(gold, 'starting treasure card') + '</b>, face-down.</p>' : '') +
     '<div class="who-grid">' + grid + '</div>' +
     '<div class="btn-row"><button class="btn ghost" data-act="cubes-deal">Deal again</button>' +
     '<button class="btn start" data-act="cubes-done">Start the bridge</button></div>' +
@@ -577,7 +577,7 @@ function viewSnap(m) {
     return (
       '<div class="sheet snap">' + kicker +
       '<h1>The bridge snaps!</h1>' +
-      '<p>Everyone swings to the wall on their side of the break. Time to see who carried the greater tribute.</p>' +
+      '<p>Everyone swings to the wall on their side of the snap. Time to see who carried the greater tribute.</p>' +
       '<div class="btn-row"><button class="btn ghost" data-act="undo">Undo</button>' +
       '<button class="btn start" data-act="go-tally">Count the tribute</button></div>' +
       '</div>'
@@ -604,7 +604,7 @@ function viewSnap(m) {
         '<button class="' + key + (side === key ? ' on' : '') + '" data-act="snap-where" data-p="' + p + '" data-side="' + key + '"' + (out || m.rolls ? ' disabled' : '') + '>' + RULES.gods[key].name + ' side</button>';
       let status;
       if (out) status = '<span class="leap-note">Out of strength: falls</span>';
-      else if (!side) status = '<span class="leap-note">Which side of the break?</span>';
+      else if (!side) status = '<span class="leap-note">Which side of the snap?</span>';
       else if (!leap) status = '<span class="leap-note ok">' + (RULES.gods[player.cube] ? 'Safe on ' + RULES.gods[side].name + '&rsquo;s wall' : 'Neutral: joins ' + RULES.gods[side].name) + '</span>';
       else if (!m.rolls) {
         let steps = '';
@@ -632,7 +632,7 @@ function viewSnap(m) {
   return (
     '<div class="sheet snap leap">' + kicker +
     '<h1>The bridge snaps!</h1>' +
-    '<p>Which side of the break is each player on? Anyone sworn to the other god must make a death-defying leap.</p>' +
+    '<p>Which side of the snap is each player on? Anyone with an allegiance to the other god must make a death-defying leap.</p>' +
     '<div class="roll-rows' + (m.rolls && state.players.length <= 5 ? ' few' : '') + '">' + rows + '</div>' +
     '<div class="btn-row"><button class="btn ghost" data-act="undo">Undo</button>' + go + '</div>' +
     '</div>'
