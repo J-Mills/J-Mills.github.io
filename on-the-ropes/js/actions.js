@@ -89,7 +89,7 @@ function playCard(cardId, actor, fromDraw) {
     run = last;
     log(player.name + ' repeats ' + CARD[run].name + '.');
   } else if (!aog) {
-    state.lastAction = cardId;
+    state.lastAction = baseId(cardId);
   }
 
   const ran = CARD[run];
@@ -376,7 +376,7 @@ const ACTIONS = {
     act(() => {
       state.gifts[d.side] = Math.max(0, state.gifts[d.side] - 1);
       if (state.cfg.hands !== 'off') {
-        state.players[p].hand.push({ u: uid(), c: null, k: 'gift', t: state.turn.n });
+        state.players[p].hand.push({ u: uid(), c: null, k: 'gift' });
         gained(p);
       }
       log(current().name + ' takes a Gift from the Gods.');
@@ -404,11 +404,17 @@ const ACTIONS = {
           // With the screen dealing, a pick here is a host correction: the card
           // comes out of the screen's deck and nothing else is dealt after it.
           const byHand = screenDeals();
-          if (!byHand || !takeFromDeck(id)) state.drawn[id] = (state.drawn[id] || 0) + 1;
+          // Deck A is drawn before Deck B, so the deck in play says which copy this is.
+          const deck = deckPhase() === 'A' && leftInDeck(id) <= 0 ? 'B' : deckPhase();
+          let copy = byHand ? takeFromDeck(id) : null;
+          if (!copy) {
+            copy = copyOf(id, deck);
+            state.drawn[id] = (state.drawn[id] || 0) + 1;
+          }
           if (card.group === 'aog') {
-            playCard(id, turnPlayer, !byHand);
+            playCard(copy, turnPlayer, !byHand);
           } else {
-            state.pool[slot] = id;
+            state.pool[slot] = copy;
             log('Drawn to the pool: ' + card.name + '.');
             if (byHand) {
               state.modal = null;
@@ -516,6 +522,8 @@ const ACTIONS = {
   // deck picker opens for the new player's draw.
   'next-turn'() {
     const t = state.turn;
+    const owed = picksOwed();
+    if (owed) return toast('<b>' + esc(current().name) + '</b> still has ' + plural(owed, 'card') + ' to take from the bridge');
     const over = whoMustDispose();
     if (over >= 0) {
       return tweak(() => {
@@ -750,7 +758,6 @@ const ACTIONS = {
       const m = state.modal;
       const entry = d.u ? takeFromHand(m.actor, d.u) : null;
       if (entry) {
-        entry.t = state.turn.n;
         state.players[m.target].hand.push(entry);
       }
       log(state.players[m.actor].name + ' gives ' + (entry ? cardLabel(entry) : 'a card') + ' to ' + state.players[m.target].name + '.');
@@ -762,7 +769,6 @@ const ACTIONS = {
       const m = state.modal;
       const entry = d.u ? takeFromHand(m.target, d.u) : null;
       if (entry) {
-        entry.t = state.turn.n;
         state.players[m.actor].hand.push(entry);
       }
       gained(m.actor);

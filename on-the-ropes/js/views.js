@@ -90,7 +90,7 @@ function render() {
 }
 
 function cardImg(id, cls) {
-  return '<img class="' + (cls || 'card-img') + '" src="assets/cards/' + id + '.png" alt="' + esc(CARD[id].name) + '" draggable="false" />';
+  return '<img class="' + (cls || 'card-img') + '" src="' + cardSrc(id) + '" alt="' + esc(CARD[id].name) + '" draggable="false" />';
 }
 
 function backImg(kind, cls) {
@@ -350,11 +350,14 @@ function viewNext() {
   const t = state.turn;
   const next = state.players[nextActive(t.p)];
   const spare = t.picks + t.frees + t.bonus;
-  const unused = [t.picks ? plural(t.picks, 'card') : '', t.frees + t.bonus ? plural(t.frees + t.bonus, 'action') : ''].filter(Boolean).join(', ');
+  const owed = picksOwed();
+  const unused = owed
+    ? plural(owed, 'card') + ' still to take'
+    : [t.picks ? plural(t.picks, 'card') : '', t.frees + t.bonus ? plural(t.frees + t.bonus, 'action') : ''].filter(Boolean).join(', ') + ' unused';
   return (
-    '<button class="next-btn ' + (spare === 0 ? 'ready' : '') + '" data-act="next-turn">' +
+    '<button class="next-btn ' + (owed ? 'locked' : spare === 0 ? 'ready' : '') + '" data-act="next-turn">' +
     '<span>Next player</span><b>' + esc(next.name) + '</b>' +
-    (unused ? '<small>' + unused + ' unused</small>' : '') +
+    (owed || spare ? '<small>' + unused + '</small>' : '') +
     '</button>'
   );
 }

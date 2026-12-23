@@ -5,9 +5,28 @@
 const CARDS = window.OTR_CARDS;
 const RULES = window.OTR_RULES;
 const CARD = {};
+// A card in both bridge decks is printed twice: Deck A's copy on a light
+// surround, Deck B's on a dark one. A Deck B copy is written as the card's id
+// plus this mark wherever it sits (deck, pool, hand, discard), so it keeps its
+// own picture. It is the same card in every other way: CARD gives the one
+// card for either spelling, and baseId() gives its plain id.
+const DECK_B = '--b';
 CARDS.forEach((card) => {
   CARD[card.id] = card;
+  if (card.pictureB) CARD[card.id + DECK_B] = card;
 });
+
+function baseId(id) {
+  return CARD[id] ? CARD[id].id : id;
+}
+
+function copyOf(cardId, deck) {
+  return deck === 'B' && CARD[cardId].pictureB ? cardId + DECK_B : cardId;
+}
+
+function cardSrc(id) {
+  return 'assets/cards/' + (id !== baseId(id) ? 'b/' : '') + baseId(id) + '.png';
+}
 // Every gold card is this one stand-in on screen. Which gold it really is stays
 // the player's secret: the host hands over a physical card.
 const GOLD = 'gold';
@@ -181,7 +200,7 @@ function buildDeck(drawn) {
   const pile = (key) => {
     const ids = [];
     CARDS.forEach((card) => {
-      for (let k = 0; k < qtyOf(card, key); k++) ids.push(onScreenId(card.id));
+      for (let k = 0; k < qtyOf(card, key); k++) ids.push(copyOf(onScreenId(card.id), key));
     });
     return shuffled(ids);
   };
@@ -198,14 +217,14 @@ function screenDeals() {
   return state.cfg.deal === 'screen' && Array.isArray(state.deck);
 }
 
-// Takes the top card off the screen's deck, or one named card (a host
-// correction). Returns null if there is no such card left in it.
+// Takes the top card off the screen's deck, or the topmost copy of one named
+// card (a host correction). Returns null if there is no such card left in it.
 function takeFromDeck(id) {
-  const at = id ? state.deck.indexOf(id) : 0;
+  const at = id ? state.deck.findIndex((copy) => baseId(copy) === id) : 0;
   if (at < 0 || !state.deck.length) return null;
   if (at >= state.deck.length - state.deckB) state.deckB -= 1;
   const taken = state.deck.splice(at, 1)[0];
-  state.drawn[taken] = (state.drawn[taken] || 0) + 1;
+  state.drawn[baseId(taken)] = (state.drawn[baseId(taken)] || 0) + 1;
   return taken;
 }
 
@@ -294,6 +313,12 @@ function current() {
   return state.players[state.turn.p];
 }
 
+// Cards the current player must still take from the bridge before the turn
+// can pass on. The host can clear it with Card picks left in the menu.
+function picksOwed() {
+  return Math.max(0, Math.min(state.turn.picks, state.pool.filter(Boolean).length));
+}
+
 function newTurn(p, n) {
   const player = state.players[p];
   const blind = !!player.blindNext;
@@ -323,7 +348,7 @@ function nextActive(from, step) {
 }
 
 function effectOf(cardId) {
-  return RULES.effects[cardId] || { type: 'none' };
+  return RULES.effects[baseId(cardId)] || { type: 'none' };
 }
 
 function rollDie(kind) {
@@ -388,14 +413,8 @@ function tracks(cardId) {
 function giveCard(p, cardId) {
   if (!tracks(cardId)) return false;
   const entry = hides(cardId) ? { c: null, k: CARD[cardId].group === 'gift' ? 'gift' : 'gold' } : { c: cardId };
-  state.players[p].hand.push(Object.assign({ u: uid(), t: state.turn.n }, entry));
+  state.players[p].hand.push(Object.assign({ u: uid() }, entry));
   return true;
-}
-
-// A card can be played from the pool straight away, but once it is in a hand
-// it waits for a later turn. Entries carry the turn they were gained on.
-function gainedThisTurn(entry) {
-  return entry.t != null && entry.t === state.turn.n;
 }
 
 function takeFromHand(p, u) {
@@ -447,7 +466,6 @@ function cantFlip() {
 // Why a held card cannot be played from a hand right now, or ''.
 function cantPlayHeld(p, entry) {
   if (state.screen !== 'game' || !entry.c) return '';
-  if (gainedThisTurn(entry)) return 'Gained this turn: it can be played from the next turn';
   if (p !== state.turn.p && !mustDispose(p)) return 'Held cards are played on your own turn';
   return cantPlay(entry.c, p);
 }
@@ -494,7 +512,7 @@ function leftInPhase() {
 function leftInDeck(cardId, whole) {
   if (screenDeals()) {
     const top = whole || deckPhase() === 'B' ? state.deck : state.deck.slice(0, state.deck.length - state.deckB);
-    return top.filter((id) => id === cardId).length;
+    return top.filter((id) => baseId(id) === cardId).length;
   }
   // Gold is one card on screen: its count is every gold card in the deck.
   if (cardId === GOLD) {
@@ -558,7 +576,7 @@ function toast(text, cardId) {
   const box = document.getElementById('toasts');
   const node = document.createElement('div');
   node.className = 'toast';
-  node.innerHTML = (cardId ? '<img src="assets/cards/' + cardId + '.png" alt="" />' : '') + '<div>' + text + '</div>';
+  node.innerHTML = (cardId ? '<img src="' + cardSrc(cardId) + '" alt="" />' : '') + '<div>' + text + '</div>';
   box.appendChild(node);
   while (box.children.length > 2) box.removeChild(box.firstChild);
   setTimeout(() => node.classList.add('leaving'), cardId ? 4200 : 2200);

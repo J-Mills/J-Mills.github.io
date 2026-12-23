@@ -1014,6 +1014,14 @@ h2,
   color: var(--ink-soft);
 }
 
+.next-btn.locked {
+  opacity: 0.5;
+}
+
+.next-btn.locked small {
+  color: var(--parchment, #f3e7c9);
+}
+
 .next-btn small {
   font-size: 18px;
   color: rgba(243, 231, 201, 0.6);

@@ -17,7 +17,8 @@ window.OTR_CARDS = [
     "qty": {
       "A": 1,
       "B": 1
-    }
+    },
+    "pictureB": true
   },
   {
     "id": "hooky-stick",
@@ -36,7 +37,8 @@ window.OTR_CARDS = [
     "qty": {
       "A": 1,
       "B": 2
-    }
+    },
+    "pictureB": true
   },
   {
     "id": "echo-conch",
@@ -55,7 +57,8 @@ window.OTR_CARDS = [
     "qty": {
       "A": 1,
       "B": 1
-    }
+    },
+    "pictureB": true
   },
   {
     "id": "cinnabar-dust",
@@ -92,7 +95,8 @@ window.OTR_CARDS = [
     "qty": {
       "A": 2,
       "B": 1
-    }
+    },
+    "pictureB": true
   },
   {
     "id": "heal",
@@ -111,7 +115,8 @@ window.OTR_CARDS = [
     "qty": {
       "A": 2,
       "B": 2
-    }
+    },
+    "pictureB": true
   },
   {
     "id": "strength-of-the-jaguars",
@@ -130,7 +135,8 @@ window.OTR_CARDS = [
     "qty": {
       "A": 1,
       "B": 1
-    }
+    },
+    "pictureB": true
   },
   {
     "id": "rucksack-check",
@@ -149,7 +155,8 @@ window.OTR_CARDS = [
     "qty": {
       "A": 1,
       "B": 1
-    }
+    },
+    "pictureB": true
   },
   {
     "id": "steal",
@@ -168,7 +175,8 @@ window.OTR_CARDS = [
     "qty": {
       "A": 3,
       "B": 3
-    }
+    },
+    "pictureB": true
   },
   {
     "id": "switch",
@@ -187,7 +195,8 @@ window.OTR_CARDS = [
     "qty": {
       "A": 2,
       "B": 2
-    }
+    },
+    "pictureB": true
   },
   {
     "id": "defend",
@@ -206,7 +215,8 @@ window.OTR_CARDS = [
     "qty": {
       "A": 1,
       "B": 1
-    }
+    },
+    "pictureB": true
   },
   {
     "id": "brace",
@@ -225,7 +235,8 @@ window.OTR_CARDS = [
     "qty": {
       "A": 1,
       "B": 1
-    }
+    },
+    "pictureB": true
   },
   {
     "id": "run",
@@ -244,7 +255,8 @@ window.OTR_CARDS = [
     "qty": {
       "A": 1,
       "B": 2
-    }
+    },
+    "pictureB": true
   },
   {
     "id": "lasso",
@@ -263,7 +275,8 @@ window.OTR_CARDS = [
     "qty": {
       "A": 1,
       "B": 2
-    }
+    },
+    "pictureB": true
   },
   {
     "id": "wind-fan-of-the-maw",
@@ -282,7 +295,8 @@ window.OTR_CARDS = [
     "qty": {
       "A": 1,
       "B": 1
-    }
+    },
+    "pictureB": true
   },
   {
     "id": "hissing-hourglass",
@@ -301,7 +315,8 @@ window.OTR_CARDS = [
     "qty": {
       "A": 1,
       "B": 1
-    }
+    },
+    "pictureB": true
   },
   {
     "id": "horn-of-the-ancients",
@@ -320,7 +335,8 @@ window.OTR_CARDS = [
     "qty": {
       "A": 1,
       "B": 1
-    }
+    },
+    "pictureB": true
   },
   {
     "id": "veridian-talon",
@@ -357,7 +373,8 @@ window.OTR_CARDS = [
     "qty": {
       "A": 3,
       "B": 2
-    }
+    },
+    "pictureB": true
   },
   {
     "id": "divine-thunderstorm",
@@ -376,7 +393,8 @@ window.OTR_CARDS = [
     "qty": {
       "A": 2,
       "B": 2
-    }
+    },
+    "pictureB": true
   },
   {
     "id": "mischief-monkey",
@@ -432,7 +450,8 @@ window.OTR_CARDS = [
     "qty": {
       "A": 2,
       "B": 1
-    }
+    },
+    "pictureB": true
   },
   {
     "id": "rage-of-xal-tok",
@@ -451,7 +470,8 @@ window.OTR_CARDS = [
     "qty": {
       "A": 2,
       "B": 1
-    }
+    },
+    "pictureB": true
   },
   {
     "id": "toucan-warning",
@@ -506,7 +526,8 @@ window.OTR_CARDS = [
     "qty": {
       "A": 1,
       "B": 1
-    }
+    },
+    "pictureB": true
   },
   {
     "id": "gift-from-xal-tok",
@@ -525,7 +546,8 @@ window.OTR_CARDS = [
     "qty": {
       "A": 1,
       "B": 1
-    }
+    },
+    "pictureB": true
   },
   {
     "id": "wrath-of-the-maw",
