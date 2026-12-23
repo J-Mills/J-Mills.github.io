@@ -717,7 +717,12 @@ const ACTIONS = {
     act(() => {
       const m = state.modal;
       const id = state.discard.splice(Number(d.i), 1)[0];
-      playCard(id, m.actor, m.fromDraw);
+      const player = state.players[m.actor];
+      giveCard(m.actor, id);
+      gained(m.actor);
+      log(player.name + ' takes ' + CARD[id].name + ' from the discard pile (' + CARD[m.card].name + ').');
+      announce('<b>' + esc(player.name) + '</b> takes <b>' + esc(CARD[id].name) + '</b><small>From the discard pile</small>', id);
+      finish(m.fromDraw);
     });
   },
   'fx-target'(d) {

@@ -370,12 +370,12 @@ function viewFx(m) {
     case 'vulture': {
       const pile = state.discard
         .map((id, i) => ({ id, i }))
-        // Acts of God are left out, and so is anything that has nothing to act on.
-        .filter((entry) => entry.id !== m.card && CARD[entry.id].group !== 'aog' && !cantPlay(entry.id, m.actor))
+        // Only cards with the "can be drawn to your hand" mark can be taken.
+        .filter((entry) => CARD[entry.id].hold)
         .reverse();
       const cards = pile.map((entry) => '<button class="hand-pick" data-act="fx-vulture" data-i="' + entry.i + '">' + cardImg(entry.id, 'hand-pick-img') + '<span>' + esc(CARD[entry.id].name) + '</span></button>').join('');
-      body = '<p class="fx-prompt"><b>' + esc(actor.name) + '</b> may play one card from the discard pile right now. Acts of God cannot be chosen.</p><div class="hand-grid">' + (cards || '<em>There is nothing in the discard pile to play.</em>') + '</div>';
-      foot = fxButton('fx-done', 'Play nothing', false, 'ghost');
+      body = '<p class="fx-prompt"><b>' + esc(actor.name) + '</b> takes one card from the discard pile into their hand. Only cards marked &ldquo;can be drawn to your hand&rdquo; can be taken.</p><div class="hand-grid">' + (cards || '<em>There is nothing in the discard pile that can be taken.</em>') + '</div>';
+      foot = fxButton('fx-done', cards ? 'Take nothing' : 'Done', false, 'ghost');
       break;
     }
     case 'peek': {

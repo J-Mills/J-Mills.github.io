@@ -573,7 +573,7 @@ window.OTR_CARDS = [
     "group": "aog",
     "kind": "aog",
     "label": "Search discard pile",
-    "text": "The current player may play 1 card from the discard pile immediately including Acts of God.",
+    "text": "The current player takes any discarded card marked “Can be drawn to your hand”.",
     "blue": null,
     "red": null,
     "hold": false,
