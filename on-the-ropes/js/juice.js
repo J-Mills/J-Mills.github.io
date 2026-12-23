@@ -110,9 +110,62 @@ function flyCard(from, target) {
   setTimeout(() => node.remove(), 900);
 }
 
+// Where each player's panel sits in the strip along the top: the chips, and
+// the current player's larger panel.
+let stripWas = null;
+
+function stripPanels() {
+  const out = {};
+  document.querySelectorAll('#v-strip .chip[data-p]').forEach((el) => {
+    out[el.dataset.p] = { el, box: stageBox(el), hero: false };
+  });
+  const mid = document.querySelector('#v-strip .hero-mid[data-p]');
+  if (mid) {
+    const el = mid.closest('.hero-main');
+    out[mid.dataset.p] = { el, box: stageBox(el), hero: true };
+  }
+  return out;
+}
+
+// A new player's turn: every panel travels from where it was to where it is
+// now. The player who just went slides aside and shrinks to a chip, the others
+// shuffle along, and the new player's chip grows into the large panel. A chip
+// that goes off one end and comes back at the other fades in there instead of
+// crossing the whole strip. Returns false if there was nothing to move.
+function slideStrip(was) {
+  if (calm || !was) return false;
+  const now = stripPanels();
+  const mid = (box) => ({ x: box.x + box.w / 2, y: box.y + box.h / 2 });
+  const moves = Object.keys(now)
+    .filter((p) => was[p] && was[p].box.w && now[p].box.w && now[p].el.animate)
+    .map((p) => ({ el: now[p].el, a: was[p].box, b: now[p].box, grows: now[p].hero && !was[p].hero, shrinks: was[p].hero && !now[p].hero }));
+  const lead = moves.find((m) => m.shrinks);
+  if (!lead) return false;
+  // The way the strip travelled is the way the outgoing player went.
+  const way = Math.sign(mid(lead.b).x - mid(lead.a).x) || -1;
+  const timing = { duration: 480, easing: 'cubic-bezier(0.22, 0.9, 0.3, 1)' };
+  moves.forEach((m) => {
+    const dx = mid(m.a).x - mid(m.b).x;
+    const dy = mid(m.a).y - mid(m.b).y;
+    if (!m.grows && !m.shrinks && Math.abs(dx) < 1 && Math.abs(dy) < 1) return;
+    if (!m.grows && !m.shrinks && Math.sign(-dx) === -way) {
+      m.el.animate([{ transform: 'translateX(' + -way * 70 + 'px)', opacity: 0 }, { transform: 'none', opacity: 1 }], timing);
+      return;
+    }
+    // One scale both ways, so the text never stretches: a panel that grows starts
+    // at about its old size, and one that shrinks starts a little large.
+    const scale = Math.max(0.45, Math.min(1.25, Math.sqrt((m.a.w * m.a.h) / (m.b.w * m.b.h))));
+    m.el.animate([{ transform: 'translate(' + dx + 'px, ' + dy + 'px) scale(' + scale + ')' }, { transform: 'none' }], timing);
+  });
+  const marks = document.querySelector('#v-strip .markers');
+  if (marks && marks.animate) marks.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, delay: 200, fill: 'backwards' });
+  return true;
+}
+
 // What is on screen just before a redraw: the pool cards, to fly from.
 function juiceBefore() {
   if (!state || state.screen !== 'game') return null;
+  stripWas = stripPanels();
   const cards = [];
   for (let i = 0; i < 4; i++) {
     const img = document.querySelector('#v-slot-' + i + ' .card-face img');
@@ -215,6 +268,7 @@ function juiceAfter(cards) {
   });
   if (now.termites > was.termites) floatText(document.querySelector('#v-bridge .termites'), 'Termites!', 'loss small');
 
-  // A new turn: the current player's panel steps forward.
-  if (now.turn !== was.turn) jolt(document.querySelector('#v-strip .hero'), 'arrive');
+  // A new turn: the strip moves round to the next player. If it could not (the
+  // same player again), their panel just steps forward.
+  if (now.turn !== was.turn && (now.p === was.p || !slideStrip(stripWas))) jolt(document.querySelector('#v-strip .hero'), 'arrive');
 }

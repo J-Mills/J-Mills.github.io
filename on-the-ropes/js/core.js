@@ -313,6 +313,33 @@ function current() {
   return state.players[state.turn.p];
 }
 
+// Which of this turn's markers show as used, for kind 'picks' or 'frees'. The
+// turn only counts how many are left; `marks` remembers the ones the host
+// tapped, so the marker that was tapped is the one that changes. Anything else
+// that uses one up dims the last marker still lit.
+function markerMask(kind) {
+  const t = state.turn;
+  const total = state.cfg[kind];
+  const want = clamp(total - t[kind], 0, total);
+  const kept = (t.marks && t.marks[kind]) || [];
+  const mask = [];
+  for (let i = 0; i < total; i++) mask.push(!!kept[i]);
+  let used = mask.filter(Boolean).length;
+  for (let i = total - 1; i >= 0 && used < want; i--) {
+    if (!mask[i]) {
+      mask[i] = true;
+      used += 1;
+    }
+  }
+  for (let i = 0; i < total && used > want; i++) {
+    if (mask[i]) {
+      mask[i] = false;
+      used -= 1;
+    }
+  }
+  return mask;
+}
+
 // Cards the current player must still take from the bridge before the turn
 // can pass on. The host can clear it with Card picks left in the menu.
 function picksOwed() {

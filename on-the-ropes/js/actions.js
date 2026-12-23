@@ -513,9 +513,18 @@ const ACTIONS = {
   marker(d) {
     act(() => {
       const t = state.turn;
-      if (d.kind === 'bonus') t.bonus = Math.max(0, t.bonus - 1);
-      else if (d.used === '1') t[d.kind] = Math.min(state.cfg[d.kind], t[d.kind] + 1);
-      else t[d.kind] = Math.max(0, t[d.kind] - 1);
+      if (d.kind === 'bonus') {
+        t.bonus = Math.max(0, t.bonus - 1);
+        return;
+      }
+      // The marker that was tapped is the one that turns on or off.
+      const mask = markerMask(d.kind);
+      const i = Number(d.i);
+      if (!(i >= 0 && i < mask.length)) return;
+      mask[i] = !mask[i];
+      t.marks = t.marks || {};
+      t.marks[d.kind] = mask;
+      t[d.kind] = mask.filter((used) => !used).length;
     });
   },
   // One tap: the button itself shows what the player has not used, and the

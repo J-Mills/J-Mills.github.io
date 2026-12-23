@@ -284,16 +284,14 @@ function chip(p, role) {
 function markers() {
   const t = state.turn;
   let out = '';
-  for (let i = 0; i < state.cfg.picks; i++) {
-    const used = i >= t.picks;
-    out += '<button class="marker pick ' + (used ? 'used' : '') + '" data-act="marker" data-kind="picks" data-used="' + (used ? 1 : 0) + '"><b>Card</b></button>';
-  }
-  for (let i = 0; i < state.cfg.frees; i++) {
-    const used = i >= t.frees;
-    out += '<button class="marker free ' + (used ? 'used' : '') + '" data-act="marker" data-kind="frees" data-used="' + (used ? 1 : 0) + '"><b>Action</b></button>';
-  }
+  markerMask('picks').forEach((used, i) => {
+    out += '<button class="marker pick ' + (used ? 'used' : '') + '" data-act="marker" data-kind="picks" data-i="' + i + '"><b>Card</b></button>';
+  });
+  markerMask('frees').forEach((used, i) => {
+    out += '<button class="marker free ' + (used ? 'used' : '') + '" data-act="marker" data-kind="frees" data-i="' + i + '"><b>Action</b></button>';
+  });
   for (let i = 0; i < t.bonus; i++) {
-    out += '<button class="marker bonus" data-act="marker" data-kind="bonus" data-used="0"><b>Run!</b></button>';
+    out += '<button class="marker bonus" data-act="marker" data-kind="bonus"><b>Run!</b></button>';
   }
   return out;
 }
